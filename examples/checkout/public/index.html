@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Acme Shop (KemyPay example)</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo"><span class="logo-mark" aria-hidden="true">A</span>Acme Shop</span>
+    <p class="badge">Test mode</p>
+  </header>
+
+  <main class="layout">
+    <!-- What the customer buys. The price shown here comes from the server (/api/config). -->
+    <section class="panel product" aria-labelledby="product">
+      <div class="product-art" aria-hidden="true">
+        <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+          <path d="M70 12 C78 26 122 26 130 12 L172 32 L194 74 L160 90 L154 78 L154 170 L46 170 L46 78 L40 90 L6 74 L28 32 Z" fill="#4f46e5"/>
+          <path d="M70 12 C78 26 122 26 130 12 L122 9 C114 18 86 18 78 9 Z" fill="#3730a3"/>
+          <path d="M46 78 L46 170 L154 170 L154 78" fill="none" stroke="#6366f1" stroke-width="2" opacity=".5"/>
+        </svg>
+      </div>
+      <p class="eyebrow">Acme Shop</p>
+      <h1 id="product">Loading…</h1>
+      <p class="amount" id="amount"></p>
+      <ul class="perks">
+        <li>Pay in crypto from anywhere in the world</li>
+        <li>Or by mobile money, approved on your phone</li>
+        <li>Confirmed by the server, never by the browser</li>
+      </ul>
+    </section>
+
+    <section class="panel checkout" aria-labelledby="checkout-title">
+      <h2 id="checkout-title">Checkout</h2>
+      <p class="sub">Choose how to pay on the next step.</p>
+
+      <!-- Choices of this demo. In your shop they come from your own settings and the customer's profile. -->
+      <fieldset id="options">
+        <legend>Demo settings</legend>
+        <label>Currency
+          <select id="opt-currency"></select>
+        </label>
+        <label>Payment methods
+          <select id="opt-methods">
+            <option value="">Crypto and mobile money (default)</option>
+            <option value="crypto">Crypto only</option>
+            <option value="mobile_money">Mobile money only</option>
+          </select>
+        </label>
+        <label>Language of the payment
+          <select id="opt-locale">
+            <option value="">Browser language</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <button id="start" type="button">Pay now</button>
+      <p class="hint">Prefer a ready-made page? <a href="#" id="hosted">Pay on the KemyPay hosted page</a></p>
+
+      <section id="pay" hidden>
+        <p class="merchant">Paying <strong id="merchant"></strong></p>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tab-crypto" aria-selected="true">Crypto</button>
+          <button type="button" role="tab" id="tab-mm" aria-selected="false">Mobile money</button>
+        </div>
+
+        <form id="crypto-form">
+          <label>Network and crypto <select id="crypto-choice" required></select></label>
+          <button type="submit">Show the payment address</button>
+          <div id="crypto-payment" hidden>
+            <img id="crypto-qr" alt="QR code of the payment address" width="132" height="132">
+            <p>Send exactly</p>
+            <p><strong id="crypto-amount" dir="ltr"></strong></p>
+            <p class="mono" id="crypto-address" dir="ltr"></p>
+            <p id="crypto-memo-row" hidden>Required memo: <strong class="mono" id="crypto-memo" dir="ltr"></strong></p>
+            <p class="hint">Send it before <span id="crypto-expires"></span>. Paying from an exchange? Make sure the amount
+              received is exact: add the exchange fee on top.</p>
+            <p><a id="crypto-wallet" hidden>Open in my wallet</a></p>
+          </div>
+        </form>
+
+        <form id="mm-form" hidden>
+          <label>Country <select id="mm-country" required></select></label>
+          <label>Operator <select id="mm-operator" required></select></label>
+          <label>Phone number <input id="mm-phone" type="tel" autocomplete="tel" required placeholder="670000789"></label>
+          <p class="total" id="mm-total"></p>
+          <button type="submit">Pay by mobile money</button>
+          <p class="hint">Test numbers (Cameroon): 670000789 = paid, 670000129 = paid after about 60 s,
+            670000049 = insufficient balance.</p>
+        </form>
+      </section>
+
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="secure">Payments processed by KemyPay</p>
+    </section>
+  </main>
+
+  <!-- kemypay.js, the KemyPay browser library: publishable key only. Pin the version in production. -->
+  <script src="https://unpkg.com/kemypay@0.1.1/dist/kemypay.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

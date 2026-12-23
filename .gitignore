@@ -1,0 +1,13 @@
+# Local settings of the example: never commit keys
+.env
+examples/checkout/.env
+# Build output
+/bin/
+/dist/
+*.test
+*.out
+coverage.*
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
